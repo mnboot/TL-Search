@@ -6,7 +6,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Dataset {
-    public static ArrayList<HtmlDocument> getHardCodedDataSet(){
+    public static ArrayList<HtmlDocument> getHardCodedDataSet10(){
 
         ArrayList<HtmlDocument> documents = new ArrayList<>(List.of(
                 new HtmlDocument(

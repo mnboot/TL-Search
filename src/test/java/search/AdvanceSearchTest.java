@@ -8,10 +8,8 @@ import com.mnboot.scraper.Scraper;
 import com.mnboot.search.AdvanceSearch.Search;
 import com.mnboot.search.Searchable;
 import org.junit.jupiter.api.Test;
-import static search.Dataset.getHardCodedDataSet;
 
 import java.io.IOException;
-import java.util.ArrayList;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;

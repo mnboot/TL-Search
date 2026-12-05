@@ -6,16 +6,15 @@ import com.mnboot.scraper.HtmlDatabaseInMemory;
 import com.mnboot.scraper.HtmlDocument;
 import com.mnboot.scraper.Scraper;
 import com.mnboot.search.AdvanceSearch.Search;
-import org.junit.jupiter.api.Test;
 
 import java.util.List;
 
-import static search.Dataset.getHardCodedDataSet;
+import static search.Dataset.getHardCodedDataSet10;
 
 public class SandboxedTest {
 
     public static void main(){
-        HtmlDatabase db = new HtmlDatabaseInMemory(getHardCodedDataSet());
+        HtmlDatabase db = new HtmlDatabaseInMemory(getHardCodedDataSet10());
         Scraper sc = new Scraper(db);
         Search search = new Search(sc);
         String input = IO.readln("Enter search query: ");
