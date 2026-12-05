@@ -10,8 +10,13 @@ import java.util.List;
  * @see com.mnboot.scraper.HtmlDatabase
  */
 public class HtmlDatabaseInMemory implements HtmlDatabase{
-    private final ArrayList<HtmlDocument> arrDb = new ArrayList<>();
-
+    private final ArrayList<HtmlDocument> arrDb;
+    public HtmlDatabaseInMemory(){
+        arrDb = new ArrayList<>();
+    }
+    public HtmlDatabaseInMemory(ArrayList<HtmlDocument> list){
+        arrDb = list;
+    }
     /**
      * gets all documents in a database
      *
@@ -33,6 +38,20 @@ public class HtmlDatabaseInMemory implements HtmlDatabase{
     public boolean insert(HtmlDocument doc) {
         arrDb.add(doc);
         return true; //ArrayList always works :D
+    }
+
+    /**
+     * insert all document into Database
+     *
+     * @param docs All HTML documents to be inserted
+     * @return {@code true} if the operation is successful, false otherwise
+     */
+    @Override
+    public boolean insertAll(HtmlDocument... docs) {
+        for (HtmlDocument doc: docs) {
+            insert(doc);
+        }
+        return true;
     }
 
 }

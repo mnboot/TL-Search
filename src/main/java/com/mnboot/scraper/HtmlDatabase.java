@@ -23,5 +23,12 @@ public interface HtmlDatabase {
      */
     boolean insert(HtmlDocument doc);
 
+    /**
+     * insert all document into Database
+     * @param docs All HTML documents to be inserted
+     * @return {@code true} if the operation is successful, false otherwise
+     */
+    boolean insertAll(HtmlDocument ...docs);
+
 
 }

@@ -20,14 +20,14 @@ public class TUI extends AbstractTUI{
 
 
 
-    final int MAXIMUM_BODY_LIMIT = 75;
-    private String limitText(String text){
+    final static int MAXIMUM_BODY_LIMIT = 75;
+    private static String limitText(String text){
         if(text.length() > MAXIMUM_BODY_LIMIT){
             return text.substring(0, MAXIMUM_BODY_LIMIT) + "...";
         }
         return text;
     }
-    private void printAllWeb(List<HtmlDocument> searchResult){
+    public static void printAllWeb(List<HtmlDocument> searchResult){
         for (int i = 0; i < searchResult.size(); i++) {
             System.out.println(i+1 + ": ");
             System.out.println("---------------------");
@@ -90,24 +90,30 @@ public class TUI extends AbstractTUI{
      */
     @Override
     protected void scraper() {
-        System.out.print("Enter website URL to scrape: ");
-        String url = IO.readln();
+        while (true){
+            System.out.println("Enter website URL to scrape (or -1 to Exit)");
+            System.out.print("=>");
+            String userInputtedURL = IO.readln();
 
-        try {
-            // This fetches the page and stores it in the in-memory database
-            HtmlDocument document = scraper.getHtmlFromURL(url);
+            if(userInputtedURL.equals("-1"))
+                break;
 
-            if (document != null) {
-                System.out.println("\n========================================");
-                System.out.println("       STORED IN PROGRAM MEMORY         ");
-                System.out.println("========================================");
-                System.out.println("URL   : " + document.getUrl());
-                System.out.println("Head  : " + document.getTitle());
-                System.out.println("Body  : " + document.getBody());
-                System.out.println("========================================\n");
+            try {
+                // This fetches the page and stores it in the in-memory database
+                HtmlDocument document = scraper.getHtmlFromURL(userInputtedURL);
+
+                if (document != null) {
+                    System.out.println("\n========================================");
+                    System.out.println("       STORED IN PROGRAM MEMORY         ");
+                    System.out.println("========================================");
+                    System.out.println("URL   : " + document.getUrl());
+                    System.out.println("Head  : " + document.getTitle());
+                    System.out.println("Body  : " + document.getBody());
+                    System.out.println("========================================\n");
+                }
+            } catch (Throwable e) {
+                e.printStackTrace();
             }
-        } catch (Throwable e) {
-            e.printStackTrace();
         }
     }
 
@@ -119,7 +125,8 @@ public class TUI extends AbstractTUI{
     protected void searching() {
         String input;
         do {
-            System.out.print("Enter URL (-1 for exit): ");
+            System.out.println("Enter URL (-1 for exit)");
+            System.out.print("=>");
             input = IO.readln();
             if(!Objects.equals(input, "-1")){
                 System.out.println("Searching for \"" + input + "\"");
