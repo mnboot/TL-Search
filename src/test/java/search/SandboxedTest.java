@@ -18,6 +18,7 @@ public class SandboxedTest {
         Scraper sc = new Scraper(db);
         Search search = new Search(sc);
         String input = IO.readln("Enter search query: ");
+
         List<HtmlDocument> res = search.search(input, 10);
 
         TUI.printAllWeb(res);
