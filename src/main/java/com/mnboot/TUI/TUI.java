@@ -5,18 +5,20 @@ import com.mnboot.scraper.HtmlDatabaseInMemory;
 import com.mnboot.scraper.HtmlDocument;
 import com.mnboot.scraper.Scraper;
 import com.mnboot.search.AdvanceSearch.Search;
+import com.mnboot.search.BasicSearch.BasicSearch;
+import com.mnboot.search.BasicSearch.Print;
+import com.mnboot.search.BasicSearch.WordFrequencyDB;
 import com.mnboot.search.Searchable;
 
-import java.util.List;
-import java.util.Objects;
+import java.util.*;
 
 public class TUI extends AbstractTUI{
-
 
     private final HtmlDatabase db = new HtmlDatabaseInMemory();
     private final Scraper scraper = new Scraper(db);
     private final Searchable search = new Search(scraper);
     private final int MAXIMUM_QUERY_RESULT = 10;
+    private final ArrayList<WordFrequencyDB> dbInstantRetrive = new ArrayList<>();
 
 
 
@@ -62,7 +64,7 @@ public class TUI extends AbstractTUI{
             } else {
                 switch (userOption) {
                     case 1 -> scraper();
-                    case 2 -> searching();
+                    case 2 -> decideWhichSearch();
                     default -> System.err.println("Error: no option for input " + userOption);
                 }
             }
@@ -98,6 +100,7 @@ public class TUI extends AbstractTUI{
             if(userInputtedURL.equals("-1"))
                 break;
 
+<<<<<<< HEAD
             try {
                 // This fetches the page and stores it in the in-memory database
                 HtmlDocument document = scraper.getHtmlFromURL(userInputtedURL);
@@ -113,6 +116,18 @@ public class TUI extends AbstractTUI{
                 }
             } catch (Throwable e) {
                 e.printStackTrace();
+=======
+
+            if (document != null) {
+                dbInstantRetrive.add(new WordFrequencyDB(document));
+                System.out.println("\n========================================");
+                System.out.println("       STORED IN PROGRAM MEMORY         ");
+                System.out.println("========================================");
+                System.out.println("URL   : " + document.getUrl());
+                System.out.println("Head  : " + document.getTitle());
+                System.out.println("Body  : " + document.getBody());
+                System.out.println("========================================\n");
+>>>>>>> e63de75 (Modified basicSearch to be very fast)
             }
         }
     }
@@ -147,7 +162,68 @@ public class TUI extends AbstractTUI{
 
 
 
+    protected String safetyChoiceChcek(String ch){
+        if(!ch.equals("1") && !ch.equals("2"))
+            return "unvalid choice";
+        else
+            return ch;
+    }
 
+    protected void decideWhichSearch(){
+        System.out.print("Which search algorithim would you like to use?: ");
+        System.out.println("1: Basic Search");
+        System.out.println("2: Advance Search");
+
+        String ch = IO.readln();
+        String checked = safetyChoiceChcek(ch);
+
+        if(checked.equals("unvalid choice"))
+            return;
+        if(checked.equals("1")) BasicSearch();
+        else AdvanceSearch();
+    }
+
+    /**
+     * this search aims for high speed search but less acurate than Advance Search
+     */
+    protected void BasicSearch() {
+
+        System.out.print("Search for the term: ");
+        String word = IO.readln();
+        long startTime = System.nanoTime();
+
+        BasicSearch search = new BasicSearch(dbInstantRetrive);
+        List<HtmlDocument> allDocs = search.search(word,MAXIMUM_QUERY_RESULT);
+        Print.PrintAllDatas(search.getScoredResults(), false);
+
+        long endTime = System.nanoTime();
+        long elapsedNanos = endTime - startTime;
+        double elapsedMillis = elapsedNanos / 1_000_000.0;
+
+        System.out.println("Time: " + elapsedNanos + " ns (" + elapsedMillis + " ms)");
+
+
+
+    }
+
+    protected void AdvanceSearch() {
+        System.out.print("Search for the term: ");
+        String word = IO.readln();
+        long startTime = System.nanoTime();
+
+        if (search instanceof Search advanceSearch) {
+            advanceSearch.updateDB();
+        }
+
+        List<HtmlDocument> result = search.search(word, MAXIMUM_QUERY_RESULT);
+        printAllWeb(result);
+
+        long endTime = System.nanoTime();
+        long elapsedNanos = endTime - startTime;
+        double elapsedMillis = elapsedNanos / 1_000_000.0;
+
+        System.out.println("Time: " + elapsedNanos + " ns (" + elapsedMillis + " ms)");
+    }
     /**
      * TUI for Search
      */

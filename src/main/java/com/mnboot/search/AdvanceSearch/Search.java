@@ -292,9 +292,12 @@ public final class Search implements Searchable {
 
         return queue.stream().toList().reversed(); // total complicity
     }
+<<<<<<< HEAD
 
     public void setScraper(Scraper scraper) {
         this.scraper = scraper;
         updateDB();
     }
+=======
+>>>>>>> e63de75 (Modified basicSearch to be very fast)
 }
