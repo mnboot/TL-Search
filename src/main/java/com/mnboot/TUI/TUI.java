@@ -7,7 +7,6 @@ import com.mnboot.scraper.Scraper;
 import com.mnboot.search.AdvanceSearch.Search;
 import com.mnboot.search.BasicSearch.BasicSearch;
 import com.mnboot.search.BasicSearch.Print;
-import com.mnboot.search.BasicSearch.WordFrequencyDB;
 import com.mnboot.search.Searchable;
 
 import java.util.*;
@@ -18,7 +17,6 @@ public class TUI extends AbstractTUI{
     private final Scraper scraper = new Scraper(db);
     private final Searchable search = new Search(scraper);
     private final int MAXIMUM_QUERY_RESULT = 10;
-    private final ArrayList<WordFrequencyDB> dbInstantRetrive = new ArrayList<>();
 
 
 
@@ -119,7 +117,6 @@ public class TUI extends AbstractTUI{
 =======
 
             if (document != null) {
-                dbInstantRetrive.add(new WordFrequencyDB(document));
                 System.out.println("\n========================================");
                 System.out.println("       STORED IN PROGRAM MEMORY         ");
                 System.out.println("========================================");

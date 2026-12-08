@@ -1,6 +1,6 @@
 package com.mnboot.search.BasicSearch;
 
-import com.mnboot.scraper.HtmlDatabase;
+
 import com.mnboot.scraper.HtmlDocument;
 import com.mnboot.scraper.Scraper;
 import com.mnboot.search.Searchable;
@@ -12,7 +12,7 @@ import java.util.List;
 
 public class BasicSearch implements Searchable {
 
-    private final Scraper scraper;
+    private Scraper scraper;
     protected ArrayList<WordFrequencyDB> dbInstantRetrive = new ArrayList<>();
     protected ArrayList<StoreDataAndScore> wordScoreInWebsite = new ArrayList<>();
 
@@ -64,6 +64,10 @@ public class BasicSearch implements Searchable {
         }
 
         return allDocs;
+    }
+
+    public void setscraper(Scraper scraper){
+        this.scraper = scraper;
     }
 
 
