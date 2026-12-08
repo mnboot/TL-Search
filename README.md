@@ -12,4 +12,4 @@ Installation:
 ## scraping
 - write URL (with protocol!!!)
 ## searching
-- input search query
+- input advance_search query

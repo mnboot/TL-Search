@@ -1,16 +1,12 @@
-package search;
+package advance_search;
 
-import com.mnboot.TUI.TUI;
 import com.mnboot.scraper.HtmlDatabase;
 import com.mnboot.scraper.HtmlDatabaseInMemory;
-import com.mnboot.scraper.HtmlDocument;
 import com.mnboot.scraper.Scraper;
 import com.mnboot.search.AdvanceSearch.Search;
 import org.junit.jupiter.api.Test;
 
-import java.util.List;
-
-import static search.Dataset.*;
+import static advance_search.Dataset.*;
 
 
 public class PerformanceTest {
@@ -66,6 +62,33 @@ public class PerformanceTest {
     @Test
     public void testPerformance50(){
         HtmlDatabase db = new HtmlDatabaseInMemory(getHardCodedDataSet50());
+        Scraper sc = new Scraper(db);
+        Search search = new Search(sc);
+
+        long start = System.nanoTime();
+        search.search("What is java", 100);
+        long end = System.nanoTime();
+
+        System.out.println("time: "+ (end-start)/1_000 +" μs");
+    }
+
+    @Test
+    public void testPerformance50words(){
+        System.out.println("======================");
+        HtmlDatabase db = new HtmlDatabaseInMemory(getHardCodedDataset50Words());
+        Scraper sc = new Scraper(db);
+        Search search = new Search(sc);
+
+        long start = System.nanoTime();
+        search.search("What is java", 100);
+        long end = System.nanoTime();
+
+        System.out.println("time: "+ (end-start)/1_000 +" μs");
+    }
+    @Test
+    public void testPerformance100words(){
+        System.out.println("======================");
+        HtmlDatabase db = new HtmlDatabaseInMemory(getHardCodedDataset100Words());
         Scraper sc = new Scraper(db);
         Search search = new Search(sc);
 

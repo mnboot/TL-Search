@@ -1,4 +1,4 @@
-package search;
+package advance_search;
 
 import com.mnboot.TUI.TUI;
 import com.mnboot.scraper.HtmlDatabase;

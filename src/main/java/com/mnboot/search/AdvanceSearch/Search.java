@@ -26,7 +26,7 @@ import java.util.*;
  * and it is called once for <i>every</i> word of <i>every</i> document (up to M times), so M * M.
  */
 public final class Search implements Searchable {
-    private final Scraper scraper;
+    private Scraper scraper;
     private List<HtmlDocument> DbList = List.of();
 
 
@@ -291,5 +291,10 @@ public final class Search implements Searchable {
         }
 
         return queue.stream().toList().reversed(); // total complicity
+    }
+
+    public void setScraper(Scraper scraper) {
+        this.scraper = scraper;
+        updateDB();
     }
 }

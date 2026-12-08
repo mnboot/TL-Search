@@ -1,4 +1,4 @@
-package search;
+package advance_search;
 
 import com.mnboot.TUI.TUI;
 import com.mnboot.scraper.HtmlDatabase;
@@ -9,7 +9,7 @@ import com.mnboot.search.AdvanceSearch.Search;
 
 import java.util.List;
 
-import static search.Dataset.getHardCodedDataSet10;
+import static advance_search.Dataset.getHardCodedDataSet10;
 
 public class SandboxedTest {
 
