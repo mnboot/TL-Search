@@ -1,6 +1,8 @@
 package com.mnboot.search.BasicSearch;
 
+import com.mnboot.scraper.HtmlDatabase;
 import com.mnboot.scraper.HtmlDocument;
+import com.mnboot.scraper.Scraper;
 import com.mnboot.search.Searchable;
 
 import java.util.ArrayList;
@@ -10,15 +12,16 @@ import java.util.List;
 
 public class BasicSearch implements Searchable {
 
-    protected ArrayList<WordFrequencyDB> dbInstantRetrive;
-    protected ArrayList<StoreDataAndScore> wordScoreInWebsite =  new ArrayList<>();
+    private final Scraper scraper;
+    protected ArrayList<WordFrequencyDB> dbInstantRetrive = new ArrayList<>();
+    protected ArrayList<StoreDataAndScore> wordScoreInWebsite = new ArrayList<>();
 
     public List<StoreDataAndScore> getScoredResults() {
         return List.copyOf(wordScoreInWebsite);
     }
 
-    public BasicSearch(ArrayList<WordFrequencyDB> dbInstantRetrive){
-        this.dbInstantRetrive = dbInstantRetrive;
+    public BasicSearch(Scraper scraper) {
+        this.scraper = scraper;
     }
     /**
      *
@@ -28,10 +31,14 @@ public class BasicSearch implements Searchable {
      */
     @Override
     public List<HtmlDocument> search(String query, int limit) {
-        List<HtmlDocument> allDocs = new ArrayList<>();
-        if (dbInstantRetrive == null || dbInstantRetrive.isEmpty() || query == null) {
-            return allDocs;
+        List<HtmlDocument> allDocs = scraper.getHtmlDb().getAll();
+        //Initializing allDocs to dbInstantRetrive for fast retrieve
+        for(HtmlDocument curDoc: allDocs){
+            if(curDoc != null){
+                dbInstantRetrive.add(new WordFrequencyDB(curDoc));
+            }
         }
+
 
 
         //Initializing wordScoreInWebsite to sort it later on
@@ -46,7 +53,7 @@ public class BasicSearch implements Searchable {
             wordScoreInWebsite.add(temp);
 
         }
-        //sorting wordScoreInWebsite to create sorted HTMLDocumentrs in one arraylist for printing
+        //sorting wordScoreInWebsite to create sorted HTMLDocuments in one arraylist for printing
         wordScoreInWebsite.sort(Comparator.comparingInt(StoreDataAndScore::getScore).reversed());
         // to make sure that HtmlDocuments amount is equal to limit except if its less than limit
         int maxResults = Math.min(limit, wordScoreInWebsite.size());

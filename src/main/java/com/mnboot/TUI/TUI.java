@@ -192,7 +192,7 @@ public class TUI extends AbstractTUI{
         String word = IO.readln();
         long startTime = System.nanoTime();
 
-        BasicSearch search = new BasicSearch(dbInstantRetrive);
+        BasicSearch search = new BasicSearch(scraper);
         List<HtmlDocument> allDocs = search.search(word,MAXIMUM_QUERY_RESULT);
         Print.PrintAllDatas(search.getScoredResults(), false);
 

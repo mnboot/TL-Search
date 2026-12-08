@@ -21,14 +21,10 @@ public class FastSearchTest {
         ArrayList<WordFrequencyDB> dbInstantRetrive = new ArrayList<>();
 
         HtmlDocument document1 = scraper.getHtmlFromURL("https://en.wikipedia.org/wiki/Java_(programming_language)");
-        dbInstantRetrive.add(new WordFrequencyDB(document1));
         HtmlDocument document2 = scraper.getHtmlFromURL("https://en.wikipedia.org/wiki/Jakarta_EE");
-        dbInstantRetrive.add(new WordFrequencyDB(document2));
         HtmlDocument document3 = scraper.getHtmlFromURL("https://www.w3schools.com/java/");
-        dbInstantRetrive.add(new WordFrequencyDB(document3));
         HtmlDocument document4 = scraper.getHtmlFromURL("https://en.wikipedia.org/wiki/Kuwait");
-        dbInstantRetrive.add(new WordFrequencyDB(document4));
-        BasicSearch Search = new BasicSearch(dbInstantRetrive);
+        BasicSearch Search = new BasicSearch(scraper);
 
         long startTime = System.nanoTime();
         List<HtmlDocument> result = Search.search("what is java", 3);
