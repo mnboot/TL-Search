@@ -2,39 +2,36 @@ package com.mnboot.search.BasicSearch;
 
 import com.mnboot.scraper.HtmlDocument;
 
+import java.util.Arrays;
 import java.util.List;
 
 /**
- * printing all websites
+ * Printing all matched websites from WordFrequencyDB entries.
  */
 public class Print {
 
-
-    public static void PrintAllDatas(List<StoreDataAndScore> allData, boolean fortest){
-
+    public static void PrintAllDatas(List<WordFrequencyDB> allData, boolean forTest) {
         if (allData == null) {
             return;
         }
-        if(fortest){
-            for (StoreDataAndScore item : allData) {
-                HtmlDocument doc = item.getDoc();
-                System.out.println("Score : " + item.getScore());
-                System.out.println("URL   : " + (doc.getUrl() != null ? doc.getUrl() : ""));
-                System.out.println("Title : \"" + (doc.getTitle() != null ? doc.getTitle() : "") + "\"");
-                System.out.println("Body  : \"" + previewBody(doc.getBody(), 20) + "\"");
-                System.out.println("--------------------------------------------------");
-            }
-        }
-        else{
-            for (StoreDataAndScore item : allData) {
-                HtmlDocument doc = item.getDoc();
-                System.out.println("URL   : " + (doc.getUrl() != null ? doc.getUrl() : ""));
-                System.out.println("Title : \"" + (doc.getTitle() != null ? doc.getTitle() : "") + "\"");
-                System.out.println("Body  : \"" + previewBody(doc.getBody(), 20) + "\"");
-                System.out.println("--------------------------------------------------");
-            }
-        }
 
+        for (WordFrequencyDB item : allData) {
+            if (item == null) {
+                continue;
+            }
+            HtmlDocument doc = item.getDoc();
+            if (doc == null) {
+                continue;
+            }
+
+            if (forTest) {
+                System.out.println("Score : " + item.getFinalScore());
+            }
+            System.out.println("URL   : " + (doc.getUrl() != null ? doc.getUrl() : ""));
+            System.out.println("Title : \"" + (doc.getTitle() != null ? doc.getTitle() : "") + "\"");
+            System.out.println("Body  : \"" + previewBody(doc.getBody(), 20) + "\"");
+            System.out.println("--------------------------------------------------");
+        }
     }
 
     private static String previewBody(String body, int maxWords) {
@@ -43,11 +40,7 @@ public class Print {
         }
         String[] words = body.trim().split("\\s+");
         int count = Math.min(maxWords, words.length);
-        String snippet = String.join(" ", java.util.Arrays.copyOfRange(words, 0, count));
+        String snippet = String.join(" ", Arrays.copyOfRange(words, 0, count));
         return snippet + "...";
-
-
     }
-
-
 }

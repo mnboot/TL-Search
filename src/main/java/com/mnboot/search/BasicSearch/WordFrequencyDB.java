@@ -24,6 +24,7 @@ public class WordFrequencyDB {
     final private HashMap<String, Integer> TitleWordsFrequency;
     final private HashMap<String, Integer> BodyWordsFrequency;
     final private HtmlDocument doc;
+    private  int finalScore;
 
     // Initialize Eveyrthing here just that after the constructor you can only either calculate score or get document
     public WordFrequencyDB(HtmlDocument doc){
@@ -149,11 +150,16 @@ public class WordFrequencyDB {
             totalBodyCount += BodyWordsFrequency.getOrDefault(term, 0);
         }
 
-        return (totalUrlCount * 30) + (totalTitleCount * 20) + (totalBodyCount * 10);
+        finalScore =  (totalUrlCount * 30) + (totalTitleCount * 20) + (totalBodyCount * 10);
+        return finalScore;
     }
 
     public HtmlDocument getDoc() {
         return doc;
+    }
+
+    public int getFinalScore() {
+        return finalScore;
     }
 
 }

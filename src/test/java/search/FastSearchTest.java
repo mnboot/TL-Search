@@ -31,7 +31,7 @@ public class FastSearchTest {
         long endTime = System.nanoTime();
         long elapsedNanos = endTime - startTime;
         double elapsedMillis = elapsedNanos / 1_000_000.0;
-        Print.PrintAllDatas(Search.getScoredResults(), true);
+        Print.PrintAllDatas(Search.getDbInstantRetrive(), true);
 
     }
 }

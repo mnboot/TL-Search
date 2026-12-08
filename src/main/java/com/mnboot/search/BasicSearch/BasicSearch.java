@@ -14,11 +14,6 @@ public class BasicSearch implements Searchable {
 
     private Scraper scraper;
     protected ArrayList<WordFrequencyDB> dbInstantRetrive = new ArrayList<>();
-    protected ArrayList<StoreDataAndScore> wordScoreInWebsite = new ArrayList<>();
-
-    public List<StoreDataAndScore> getScoredResults() {
-        return List.copyOf(wordScoreInWebsite);
-    }
 
     public BasicSearch(Scraper scraper) {
         this.scraper = scraper;
@@ -31,36 +26,26 @@ public class BasicSearch implements Searchable {
      */
     @Override
     public List<HtmlDocument> search(String query, int limit) {
-        List<HtmlDocument> allDocs = scraper.getHtmlDb().getAll();
+        List<HtmlDocument> scrapedDocs = scraper.getHtmlDb().getAll();
         //Initializing allDocs to dbInstantRetrive for fast retrieve
-        for(HtmlDocument curDoc: allDocs){
+        for(HtmlDocument curDoc: scrapedDocs){
             if(curDoc != null){
-                dbInstantRetrive.add(new WordFrequencyDB(curDoc));
+                WordFrequencyDB entry = new WordFrequencyDB(curDoc);
+                int score = entry.CountScore(query); // modifies entry.finalScore directly
+                if (score > 0) {
+                    dbInstantRetrive.add(entry);
+                }
             }
         }
 
+        // Sort dbInstantRetrive in descending order by finalScore
+        dbInstantRetrive.sort(Comparator.comparingInt(WordFrequencyDB::getFinalScore).reversed());
+        List<HtmlDocument> allDocs = new ArrayList<>();
 
-
-        //Initializing wordScoreInWebsite to sort it later on
-        for(WordFrequencyDB curRet: dbInstantRetrive){
-            int score = curRet.CountScore(query);
-            if (score <= 0) continue;
-            HtmlDocument doc = curRet.getDoc();
-
-            StoreDataAndScore temp = new StoreDataAndScore();
-            temp.setScore(score);
-            temp.setDoc(doc);
-            wordScoreInWebsite.add(temp);
-
-        }
-        //sorting wordScoreInWebsite to create sorted HTMLDocuments in one arraylist for printing
-        wordScoreInWebsite.sort(Comparator.comparingInt(StoreDataAndScore::getScore).reversed());
-        // to make sure that HtmlDocuments amount is equal to limit except if its less than limit
-        int maxResults = Math.min(limit, wordScoreInWebsite.size());
-        // adding HtmlDocuments in descending order
+        // Keep only up to `limit` items in dbInstantRetrive and build allDocs
+        int maxResults = Math.min(limit, dbInstantRetrive.size());
         for (int i = 0; i < maxResults; i++) {
-
-            allDocs.add(wordScoreInWebsite.get(i).getDoc());
+            allDocs.add(dbInstantRetrive.get(i).getDoc());
         }
 
         return allDocs;
@@ -70,7 +55,9 @@ public class BasicSearch implements Searchable {
         this.scraper = scraper;
     }
 
-
+    public ArrayList<WordFrequencyDB> getDbInstantRetrive() {
+        return dbInstantRetrive;
+    }
 
 
 
