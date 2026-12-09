@@ -1,4 +1,4 @@
-package search;
+package basic_search;
 
 import com.mnboot.scraper.HtmlDatabase;
 import com.mnboot.scraper.HtmlDatabaseInMemory;
@@ -27,7 +27,7 @@ public class FastSearchTest {
         BasicSearch Search = new BasicSearch(scraper);
 
         long startTime = System.nanoTime();
-        List<HtmlDocument> result = Search.search("what is java", 2);
+        List<HtmlDocument> result = Search.search("what is java", 3);
         long endTime = System.nanoTime();
         long elapsedNanos = endTime - startTime;
         double elapsedMillis = elapsedNanos / 1_000_000.0;
