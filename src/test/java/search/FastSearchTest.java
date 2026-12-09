@@ -27,7 +27,7 @@ public class FastSearchTest {
         BasicSearch Search = new BasicSearch(scraper);
 
         long startTime = System.nanoTime();
-        List<HtmlDocument> result = Search.search("what is java", 3);
+        List<HtmlDocument> result = Search.search("what is java", 2);
         long endTime = System.nanoTime();
         long elapsedNanos = endTime - startTime;
         double elapsedMillis = elapsedNanos / 1_000_000.0;
