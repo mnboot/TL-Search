@@ -5,25 +5,27 @@ import com.mnboot.scraper.Scraper;
 import com.mnboot.search.Searchable;
 
 import java.util.*;
-
 /**
  * TF-IDF + cosine similarity search engine over the documents (URL, title, body) held by the {@link Scraper}.
  *
  * <h2>Letters used in every complexity note</h2>
  * <ul>
  *   <li><b>N</b> = number of all documents in the database</li>
- *   <li><b>M</b> = total number of words in all documents together</li>
+ *   <li><b>M</b> = number of words in one document (its URL, title and body together)</li>
+ *   <li><b>N*M</b> = number of words in the whole database (all documents together)</li>
  *   <li><b>S</b> = number of words in the user's search query</li>
  * </ul>
- * HashMap/HashSet operations are assumed to be O(1) on average.
+ * Every document is assumed to have about M words, so the whole database has about N*M words.
  *
  * <h2>Overall complexity of {@link #search(String, int)}</h2>
  * <pre>
- * Time : O(M^2 + S*M)   (the query is short, so in practice: O(M^2))
+ * Time : O(N^2 * M^2 + S*N*M)   (the query is short, so in practice: O(N^2 * M^2))
  * Space: O(N + M)
  * </pre>
- * The slowest part is {@link #calculateIDF(String)}: it reads <i>all</i> words of the database (M)
- * and it is called once for <i>every</i> word of <i>every</i> document (up to M times), so M * M.
+ * The slowest part is {@link #calculateIDF(String)}: it reads <i>all</i> words of the database (N*M)
+ * and it is called once for <i>every</i> word of <i>every</i> document (up to M words in each of the
+ * N documents, so up to N*M times), giving N*M * N*M = N^2 * M^2.
+ * Under the old meaning of M (all words together, M_old = N*M) this is the same bound, written as O(M_old^2).
  */
 public final class Search implements Searchable {
     private Scraper scraper;
@@ -64,7 +66,7 @@ public final class Search implements Searchable {
      * }
      * <br/>
      * <b>Time: O(size of the text)</b>: lowercase, replace and split each read the text once
-     * (at most O(M) when the text is the biggest document). <br/>
+     * (O(M) for one document). <br/>
      * <b>Space: O(size of the text)</b>
      * @param text text to tokenized
      * @return list of words from the {@code text} without punctuations
@@ -72,9 +74,9 @@ public final class Search implements Searchable {
      */
     private static List<String> tokenize(String text){
 
-        return List.of(text.toLowerCase(Locale.ROOT) // use universal lowercase (fun fact: in Turkish, letter I is lowercased ı, not i)  -- one pass
-                .replaceAll("[^\\p{L}\\p{N}]", " ") // replace non-Letter/non-Number to " " -- one pass
-                .split("\\s+")); // convert white space into elements (type: String[]) -- one pass
+        return List.of(text.toLowerCase(Locale.ROOT) // use universal lowercase (fun fact: in Turkish, letter I is lowercased ı, not i)
+                .replaceAll("[^\\p{L}\\p{N}]", " ") // replace non-Letter/non-Number to " "
+                .split("\\s+")); // convert white space into elements (type: String[])
     }
 
     /**
@@ -82,7 +84,7 @@ public final class Search implements Searchable {
      * that is: how many times did a word appeared in the text divided by the words
      * used for counting
      * <br/>
-     * <b>Time: O(words in the text)</b> (at most O(M)): the stream checks every word once. <br/>
+     * <b>Time: O(words in the text)</b> (O(M) for a document, O(S) for the query): the stream checks every word once. <br/>
      * <b>Space: O(1)</b>
      * @param term a single word
      * @param text a List of words; usually a sentence from {@link #tokenize}
@@ -100,7 +102,7 @@ public final class Search implements Searchable {
      * Calculate Inverse Document Frequency (IDF)<br/>
      * it devalues words that seen a lot in documents
      * <br/>
-     * <b>Time: O(M)</b>: it goes through all N documents, tokenizes the url, title and body of each one
+     * <b>Time: O(N*M)</b>: it goes through all N documents, tokenizes the url, title and body of each one
      * and searches the term in them, so it reads every word in the database once. <br/>
      * <b>Space: O(M)</b> in the worst case (one document is tokenized at a time, then thrown away).
      * @param term a word to compare entire database
@@ -109,7 +111,7 @@ public final class Search implements Searchable {
     private double calculateIDF(
             String term) {
 
-        // N documents, but all together M words are read -> O(M)
+        // N documents, all together N*M words are read -> O(N*M)
         long documentFrequency = DbList.stream()
                 .filter(document ->
                         tokenize(document.getUrl()).contains(term)
@@ -125,11 +127,11 @@ public final class Search implements Searchable {
      calculate TFIDF of one document, this makes document easy to analyze.<br/>
      same as {@link #calculateQueryVector} but int calculate documents instead of user input
      <br/>
-     <b>Time: O(M^2) worst case for one document</b>: for each word of the document (at most M words)
-     it calls TF (small) and IDF (O(M)). <br/>
-     Important: a document only has its own words, so when this method runs for all N documents,
-     the total is still only O(M^2), not N * M^2. <br/>
-     <b>Space: O(words of the document)</b> (at most O(M))
+     <b>Time: O(N*M^2) for one document</b>: for each distinct word of the document (at most M words)
+     it calls TF (O(M)) and IDF (O(N*M)). <br/>
+     Important: when this method runs for all N documents, the total is O(N^2 * M^2),
+     since each of the N documents costs O(N*M^2). <br/>
+     <b>Space: O(words of the document)</b> (O(M))
 
      @param document document to get score vector
      @return Hashmap of score vector of one document (word as key and number as value)
@@ -151,26 +153,26 @@ public final class Search implements Searchable {
 
         //calculate vector score
         Map<String, Double> vector = new HashMap<>();
-        for (String term : vocabulary) { // each word of the document: cost O(M) because of IDF
-            //get all TF from the document -- small
+        for (String term : vocabulary) { // each word of the document: cost O(N*M) because of IDF
+            // get all TF from the document -- O(M)
             double weightedTF =
                     HtmlDocument.URL_SCORE * calculateTF(term, urlTerms)
                             + HtmlDocument.TITLE_SCORE * calculateTF(term, titleTerms)
                             + HtmlDocument.BODY_SCORE * calculateTF(term, bodyTerms);
-            // get all idf from ALL DOCUMENTS -- O(M)
+            // get all idf from ALL DOCUMENTS -- O(N*M)
             double idf = calculateIDF(term);
 
             vector.put(term, weightedTF * idf); // O(1)
         }
 
-        return vector; // total for one document: (its words) * M, at most O(M^2)
+        return vector; // total for one document: (its words) * N*M, at most O(N*M^2)
     }
 
     /**
      calculate TFIDF user search term to be comparable by cosineSimilarity
      same as {@link #calculateDocumentVector} but int calculate user input instead of documents
      <br/>
-     <b>Time: O(S * M)</b>: for each of the S query words, IDF reads the whole database (M). <br/>
+     <b>Time: O(S * N*M)</b>: for each of the S query words, IDF reads the whole database (N*M). <br/>
      <b>Space: O(S)</b>
      @param query user-inputted search query
      @return Hashmap of score vector of user query (word as key and number as value)
@@ -184,7 +186,7 @@ public final class Search implements Searchable {
         for (String term : new HashSet<>(queryTerms)) { // at most S iterations
 
             double tf = calculateTF(term, queryTerms); // O(S)
-            double idf = calculateIDF(term);           // O(M)
+            double idf = calculateIDF(term);           // O(N*M)
 
             vector.put(
                     term,
@@ -192,7 +194,7 @@ public final class Search implements Searchable {
             );
         }
 
-        return vector; // total: O(S * M)
+        return vector; // total: O(S * N*M)
     }
 
     /**
@@ -243,13 +245,13 @@ public final class Search implements Searchable {
      * <b>Time complexity</b>
      * <pre>
      * updateDB()                         O(N)
-     * calculateQueryVector()             O(S * M)
+     * calculateQueryVector()             O(S * N*M)
      * loop over all N documents:
-     *   calculateDocumentVector()        O(M^2) for all documents together   &lt;- slowest part
-     *   cosineSimilarity()               O(N * S + M) for all documents together
+     *   calculateDocumentVector()        O(N*M^2) per document, O(N^2 * M^2) for all documents   &lt;- slowest part
+     *   cosineSimilarity()               O(S + M) per document, O(N * (S + M)) for all documents
      *   queue offer / poll               O(N log N) for all documents together (at most)
      *
-     * Total: O(M^2 + S * M)  ->  O(M^2) because the query (S) is short
+     * Total: O(N^2 * M^2 + S * N * M)  ->  O(N^2 * M^2) because the query (S) is short
      * </pre>
      * <b>Space complexity: O(N + M)</b>: the {@code scores} map has one entry per document (N),
      * and the vector of one document at a time is at most M (then thrown away).
@@ -272,11 +274,11 @@ public final class Search implements Searchable {
         }
 
         Map<String, Double> queryVector =
-                calculateQueryVector(query); // O(S * M)
+                calculateQueryVector(query); // O(S * N*M)
 
         for (HtmlDocument document : DbList) { // N iterations
             Map<String, Double> documentVector =
-                    calculateDocumentVector(document); // all documents together: O(M^2)  <- slowest part
+                    calculateDocumentVector(document); // per document O(N*M^2), all documents O(N^2 * M^2)  <- slowest part
 
             double score = cosineSimilarity(queryVector, documentVector); // small
 
