@@ -150,7 +150,7 @@ public class WordFrequencyDB {
             totalBodyCount += BodyWordsFrequency.getOrDefault(term, 0);
         }
 
-        finalScore =  (totalUrlCount * 30) + (totalTitleCount * 20) + (totalBodyCount * 10);
+        finalScore =  (totalUrlCount * 5) + (totalTitleCount * 3) + (totalBodyCount * 1);
         return finalScore;
     }
 
