@@ -1,4 +1,4 @@
-package search;
+package basic_search;
 
 import com.mnboot.scraper.HtmlDatabase;
 import com.mnboot.scraper.HtmlDatabaseInMemory;
