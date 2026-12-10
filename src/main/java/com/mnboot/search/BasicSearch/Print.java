@@ -6,7 +6,7 @@ import java.util.Arrays;
 import java.util.List;
 
 /**
- * Printing all matched websites from WordFrequencyDB entries.
+ - Printing all matched websites from WordFrequencyDB entries.
  */
 public class Print {
 
@@ -44,3 +44,4 @@ public class Print {
         return snippet + "...";
     }
 }
+

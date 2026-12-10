@@ -26,6 +26,7 @@ public class BasicSearch implements Searchable {
      */
     @Override
     public List<HtmlDocument> search(String query, int limit) {
+        dbInstantRetrive.clear();
         List<HtmlDocument> scrapedDocs = scraper.getHtmlDb().getAll();
         //Initializing allDocs to dbInstantRetrive for fast retrieve
         for(HtmlDocument curDoc: scrapedDocs){
@@ -42,11 +43,14 @@ public class BasicSearch implements Searchable {
         dbInstantRetrive.sort(Comparator.comparingInt(WordFrequencyDB::getFinalScore).reversed());
         List<HtmlDocument> allDocs = new ArrayList<>();
 
-        // Keep only up to `limit` items in dbInstantRetrive and build allDocs
-        int maxResults = Math.min(limit, dbInstantRetrive.size());
-        for (int i = 0; i < maxResults; i++) {
+        if(dbInstantRetrive.size() < limit) limit = dbInstantRetrive.size();
+        while (dbInstantRetrive.size() > limit) {
+            dbInstantRetrive.remove(dbInstantRetrive.size() - 1);
+        }
+        for (int i = 0; i < limit; i++) {
             allDocs.add(dbInstantRetrive.get(i).getDoc());
         }
+
 
         return allDocs;
     }
