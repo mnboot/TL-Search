@@ -41,7 +41,7 @@ public class BasicSearchEdgeCaseTest {
 
     private void useData(List<HtmlDocument> docs) {
         HtmlDatabase db = new HtmlDatabaseInMemory(new ArrayList<>(docs));
-        search.setscraper(new Scraper(db));
+        search.setScraper(new Scraper(db));
         searchable = search;
     }
 

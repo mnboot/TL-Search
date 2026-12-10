@@ -51,7 +51,7 @@ public class BasicSearch implements Searchable {
         return allDocs;
     }
 
-    public void setscraper(Scraper scraper){
+    public void setScraper(Scraper scraper){
         this.scraper = scraper;
     }
 

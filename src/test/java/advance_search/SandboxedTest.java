@@ -9,7 +9,7 @@ import com.mnboot.search.AdvanceSearch.Search;
 
 import java.util.List;
 
-import static advance_search.Dataset.getHardCodedDataSet10;
+import static search.Dataset.getHardCodedDataSet10;
 
 public class SandboxedTest {
 
