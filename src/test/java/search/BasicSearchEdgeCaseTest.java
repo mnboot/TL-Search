@@ -1,10 +1,12 @@
-package advance_search;
+package search;
+
 
 import com.mnboot.scraper.HtmlDatabase;
 import com.mnboot.scraper.HtmlDatabaseInMemory;
 import com.mnboot.scraper.HtmlDocument;
 import com.mnboot.scraper.Scraper;
 import com.mnboot.search.AdvanceSearch.Search;
+import com.mnboot.search.BasicSearch.BasicSearch;
 import com.mnboot.search.Searchable;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -20,18 +22,18 @@ import static org.junit.jupiter.api.Assertions.*;
  * Each test loads its own small dataset with useData(...), so the tests
  * are independent and every expected ranking can be verified by hand.
  */
-public class SearchEdgeCaseTest {
+public class BasicSearchEdgeCaseTest {
 
     private static final int LIMIT = 10;
 
-    private Search search;          // the concrete class that has setScraper
+    private BasicSearch search;          // the concrete class that has setScraper
     private Searchable searchable;  // the type the tests actually call
 
     @BeforeEach
     void setUp() {
         // Start with an empty database; every test swaps in its own data.
         Scraper scraper = new Scraper(new HtmlDatabaseInMemory(new ArrayList<>()));
-        search = new Search(scraper);
+        search = new BasicSearch(scraper);
         searchable = search;
     }
 

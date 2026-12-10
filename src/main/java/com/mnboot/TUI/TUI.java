@@ -5,6 +5,8 @@ import com.mnboot.scraper.HtmlDatabaseInMemory;
 import com.mnboot.scraper.HtmlDocument;
 import com.mnboot.scraper.Scraper;
 import com.mnboot.search.AdvanceSearch.Search;
+import com.mnboot.search.BasicSearch.BasicSearch;
+import com.mnboot.search.BasicSearch.Print;
 import com.mnboot.search.Searchable;
 
 import java.util.List;
@@ -134,6 +136,26 @@ public class TUI extends AbstractTUI{
                 printAllWeb(result);
             }
         }while (!Objects.equals(input, "-1"));
+
+
+    }
+
+    protected void BasicSearch() {
+
+        System.out.print("Search for the term: ");
+        String word = IO.readln();
+        long startTime = System.nanoTime();
+
+        BasicSearch search = new BasicSearch(scraper);
+        List<HtmlDocument> allDocs = search.search(word,MAXIMUM_QUERY_RESULT);
+        Print.PrintAllDatas(search.getDbInstantRetrive(), false);
+
+        long endTime = System.nanoTime();
+        long elapsedNanos = endTime - startTime;
+        double elapsedMillis = elapsedNanos / 1_000_000.0;
+
+        System.out.println("Time: " + elapsedNanos + " ns (" + elapsedMillis + " ms)");
+
 
 
     }

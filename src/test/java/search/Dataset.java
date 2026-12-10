@@ -1,4 +1,4 @@
-package advance_search;
+package search;
 
 import com.mnboot.scraper.HtmlDocument;
 
@@ -416,6 +416,63 @@ public class Dataset {
                         "https://www.example.com/priority-queue",
                         "Priority Queue and Heap",
                         "A priority queue always removes the element with the highest priority first. It is usually implemented with a binary heap stored in an array. Insertion and removal both take O(log n) time. Search engines use heaps to keep only the top ranked results while scanning many scored documents. A min heap of size k stores the best k scores seen so far and discards the smallest whenever a better document arrives. This approach needs far less memory than sorting every result and runs in O(n log k) time, which is efficient when k is small. Java provides the PriorityQueue class."
+                )
+        ));
+
+        return documents;
+    }
+    public static ArrayList<HtmlDocument> getHardCodedDataset150Words() {
+
+        ArrayList<HtmlDocument> documents = new ArrayList<>(List.of(
+                new HtmlDocument(
+                        "https://www.example.com/binary-search-tree",
+                        "Binary Search Tree",
+                        "A binary search tree is a data structure that stores keys in sorted order. Each node has a left child with a smaller key and a right child with a larger key. Searching, inserting, and deleting take O(log n) time on average, but a skewed tree degrades to O(n). Balanced variants such as AVL trees and red black trees use rotations to keep the height small. An in order traversal of a binary search tree visits the keys in ascending order, which makes the structure useful for ranges, sorted output, and ordered lookups in many different real world software applications. Deleting a node with two children is the hardest case, because the node is replaced by its in order successor. Self balancing trees guarantee logarithmic height, while a plain tree built from sorted input becomes a linked list. Databases and libraries use balanced trees to store ordered maps and sets."
+                ),
+                new HtmlDocument(
+                        "https://www.example.com/hash-table",
+                        "Hash Table",
+                        "A hash table stores key value pairs and uses a hash function to compute the bucket where each key belongs. Lookups, insertions, and deletions run in constant time on average. Collisions happen when two keys share a bucket, and they are resolved with chaining or open addressing techniques. When the load factor grows too high, the table resizes and rehashes every key to keep operations fast. Hash tables do not keep their keys in any particular sorted order. Java provides HashMap and HashSet, which are built on this idea and are among the most commonly used classes in everyday programming. A good hash function spreads keys evenly across buckets and is fast to compute. Poor hash functions cause many collisions, which slows lookups down toward linear time. Open addressing stores every entry inside the array itself, while chaining keeps a list in each bucket. Caches and indexes rely on hashing."
+                ),
+                new HtmlDocument(
+                        "https://www.example.com/inverted-index",
+                        "Inverted Index",
+                        "An inverted index maps every word to the list of documents that contain it. Search engines build this structure once and reuse it for every query. Instead of scanning each page, the engine looks up the query terms and combines their lists, which makes keyword retrieval very fast. Each entry can also store term frequencies and the positions of the word, so that ranking and phrase search become possible. Building the index requires tokenizing every document, removing stop words, and normalizing the text so that different forms of the same word match. This work is done only once per collection. Query processing becomes a merge of sorted lists. For an and query the engine intersects the lists, and for an or query it combines them. Compression techniques keep the lists small, so large collections fit in memory. Ranking functions such as TF-IDF use stored frequencies to order the matching documents."
+                ),
+                new HtmlDocument(
+                        "https://www.example.com/java-arraylist",
+                        "Java ArrayList",
+                        "The Java ArrayList class is a resizable array that implements the List interface. It allows fast random access by index and grows automatically when it becomes full. Adding an element at the end is cheap on average, while inserting or removing in the middle requires shifting many elements. Internally it keeps an array and creates a larger one when capacity runs out. Compared with a LinkedList, an ArrayList uses less memory per element and is usually faster for reading, which makes it the default choice for storing collections of objects in Java programs. This explains its wide popularity among students. Because elements sit next to each other in memory, iteration is quick. Developers can reserve capacity in advance to avoid resizing when the size is known. An ArrayList is not synchronized, so concurrent code should wrap it or use a safe alternative. Generics let it store any object type safely."
+                ),
+                new HtmlDocument(
+                        "https://www.example.com/quick-sort",
+                        "Quick Sort Algorithm",
+                        "Quick sort is a divide and conquer algorithm that selects a pivot element and partitions the array into smaller and larger values. It then sorts each part recursively. The average running time is O(n log n), although poor pivot choices can cause a worst case of O(n squared). Choosing a random pivot or the median of three elements reduces that risk. Quick sort sorts in place and has good cache behavior, so it is often faster in practice than merge sort, even though it is not stable and may reorder equal elements. Libraries often use a hybrid of this idea. The partition step moves every element smaller than the pivot to its left and every larger element to its right. Recursion stops at zero or one element. Worst case behavior appears on already sorted input if the first element is always chosen as the pivot, which careful pivot selection avoids."
+                ),
+                new HtmlDocument(
+                        "https://www.example.com/dijkstra",
+                        "Dijkstra Shortest Path",
+                        "Dijkstra's algorithm finds the shortest path from a source vertex to every other vertex in a weighted graph with no negative edges. It repeatedly picks the unvisited vertex with the smallest distance and relaxes its edges. A priority queue makes the algorithm efficient for large graphs, giving a running time of O((V plus E) log V). The algorithm is used in route planning, network routing, and navigation systems. When edge weights can be negative, the Bellman Ford algorithm is used instead because Dijkstra's approach may produce incorrect distances in that case. It is a classic example of a greedy algorithm. Each vertex keeps a tentative distance that starts at infinity, except the source, which starts at zero. When a shorter route to a neighbor is found, its distance is updated and the neighbor is queued again. The algorithm stops once all vertices are finalized, and parent links reconstruct the path."
+                ),
+                new HtmlDocument(
+                        "https://www.example.com/tf-idf",
+                        "TF-IDF Ranking",
+                        "TF-IDF scores how important a word is to a document within a collection. Term frequency counts how often the word appears in the document, while inverse document frequency lowers the weight of words that appear in many documents. Search engines multiply the two values to rank pages for a query. A word such as the receives a very low score because it appears everywhere, while a rare technical word receives a high score. Many systems also give extra weight to matches in the title and normalize scores by document length so that long pages do not dominate the final results. The logarithm in the inverse document frequency formula prevents very rare words from receiving extreme values. Each document becomes a vector of weighted terms, and cosine similarity compares that vector with the query vector. Smoothing avoids division by zero. TF-IDF is simple, fast, and a strong baseline against newer methods."
+                ),
+                new HtmlDocument(
+                        "https://www.example.com/web-crawler",
+                        "Web Crawler",
+                        "A web crawler is a program that visits web pages, downloads their content, and extracts the links they contain. New links are added to a queue so the crawler can visit them later. Crawlers collect the URLs, titles, and bodies that a search engine needs to build its index. A polite crawler respects the robots file of each site, limits its rate, and avoids visiting the same address twice by keeping a set of visited URLs. Breadth first crawling discovers pages close to the starting point first, while depth first crawling follows one chain of links as far as possible. The frontier queue decides which address is fetched next, and priorities can favor important or changing pages. After downloading a page, the crawler parses the markup, normalizes each link, and discards duplicates. Failures such as timeouts and broken links are recorded so the crawler can retry later or skip them."
+                ),
+                new HtmlDocument(
+                        "https://www.example.com/linked-list",
+                        "Linked List",
+                        "A linked list is a linear data structure in which each node stores a value and a reference to the next node. Insertion and deletion are fast when the position is known, because no elements need to move. However, reaching a specific element requires walking through the list from the beginning. A doubly linked list also stores a reference to the previous node, which allows traversal in both directions. Linked lists are the basis for stacks, queues, and also the chaining method used in hash tables, and Java provides the LinkedList class that implements both the List and Deque interfaces. A singly linked list can insert at its head in constant time, which makes it a natural fit for stacks. Memory is allocated one node at a time, so no large block is needed. The price is extra memory for references and poor cache behavior, because nodes may be scattered."
+                ),
+                new HtmlDocument(
+                        "https://www.example.com/priority-queue",
+                        "Priority Queue and Heap",
+                        "A priority queue always removes the element with the highest priority first. It is usually implemented with a binary heap stored in an array. Insertion and removal both take O(log n) time. Search engines use heaps to keep only the top ranked results while scanning many scored documents. A min heap of size k stores the best k scores seen so far and discards the smallest whenever a better document arrives. This approach needs far less memory than sorting every result and runs in O(n log k) time, which is efficient when k is small. Java provides the PriorityQueue class. A heap is a complete binary tree, so it fits neatly into an array where the children of index i are at positions 2i+1 and 2i+2. Insertion adds the item at the end and sifts it up, while removal swaps the root with the last item and sifts it down."
                 )
         ));
 
